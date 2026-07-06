@@ -1,0 +1,11 @@
+backend
+deploy
+docs
+node_modules
+dist
+*.md
+PRD.md
+DESIGN.md
+SEED_Jungwuk_backend.yaml
+CODEX_GOAL*
+AGENTS.md

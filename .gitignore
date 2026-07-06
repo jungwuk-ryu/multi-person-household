@@ -9,3 +9,5 @@ setlog.db
 *.db
 output/
 /mock_videos/
+.vercel
+.env*

@@ -1,9 +1,10 @@
 import logging
 import time
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Header, status
 from sqlmodel import Session, select
 
+from app.config import get_settings
 from app.crud import api_error, get_user_or_404, make_id
 from app.database import get_session
 from app.models import AlbumItem, ModerationStatus, Setlog, User
@@ -11,7 +12,15 @@ from app.schemas import GroupPhotoRequest, GroupPhotoResponse, MemoPhotoRequest
 from app.services.image_generation import GroupPhotoSource, ImageGenerationService
 from app.services.moderation import ModerationService
 
-router = APIRouter(prefix="/api/ai", tags=["ai"])
+
+def require_ai_key(x_ai_key: str | None = Header(default=None)) -> None:
+    # Gate the paid OpenAI image-generation endpoints. No-op when AI_GUARD_SECRET is empty.
+    secret = get_settings().ai_guard_secret
+    if secret and x_ai_key != secret:
+        raise api_error(status.HTTP_403_FORBIDDEN, "AI_FORBIDDEN", "Missing or invalid AI access key")
+
+
+router = APIRouter(prefix="/api/ai", tags=["ai"], dependencies=[Depends(require_ai_key)])
 logger = logging.getLogger("uvicorn.error")
 
 

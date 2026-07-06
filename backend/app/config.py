@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     gemini_caption_timeout_seconds: float = 8.0
     gemini_inline_media_max_bytes: int = 18 * 1024 * 1024
     upload_dir: str = "uploads"
+    ai_guard_secret: str = ""
 
     model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", BACKEND_DIR / ".env"), extra="ignore")
 
